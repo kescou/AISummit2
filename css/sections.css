@@ -427,3 +427,108 @@
     min-height: auto !important;
   }
 }
+
+/* ── Closing Section ── */
+.section--closing {
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, rgba(0, 212, 255, 0.04) 0%, transparent 60%),
+              radial-gradient(ellipse at 30% 70%, rgba(255, 61, 142, 0.03) 0%, transparent 50%);
+}
+
+.closing-divider {
+  width: 80px;
+  height: 2px;
+  margin: 0 auto var(--space-xl);
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+  border-radius: 2px;
+}
+
+.closing-speaker-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: 1.2rem 2rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface-elevated);
+  margin-bottom: var(--space-xl);
+}
+
+.closing-speaker-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: var(--fw-bold);
+  color: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.closing-speaker-info {
+  text-align: left;
+}
+
+.closing-speaker-name {
+  font-size: var(--fs-heading);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.closing-speaker-role {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+.closing-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid rgba(0, 119, 181, 0.4);
+  border-radius: var(--radius-xl);
+  background: rgba(0, 119, 181, 0.08);
+  color: #0a95cc;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: all var(--duration-normal) var(--ease-smooth);
+  margin-bottom: var(--space-xl);
+}
+
+.closing-linkedin:hover {
+  background: rgba(0, 119, 181, 0.18);
+  border-color: rgba(0, 119, 181, 0.7);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 119, 181, 0.2);
+}
+
+.closing-linkedin-icon {
+  opacity: 0.9;
+}
+
+.closing-thankyou {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-black);
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta), var(--accent-gold));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: closing-gradient-shift 4s ease infinite;
+  margin-top: var(--space-md);
+}
+
+@keyframes closing-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
