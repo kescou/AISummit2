@@ -1,0 +1,89 @@
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 02 — THE OLDEST LOOP IN BUSINESS (Scrollytelling: 3 steps)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide-section slide-section--scrollytelling" data-title="The Oldest Loop" data-scrollytelling-steps="3">
+    <div class="bg-dots"></div>
+    <div class="bg-gradient-blob float-slow" style="width:500px;height:500px;top:-120px;left:-180px;background:radial-gradient(circle,var(--glow-gold),transparent);"></div>
+    <div class="bg-gradient-blob float-medium" style="width:400px;height:400px;bottom:-100px;right:-100px;background:radial-gradient(circle,var(--glow-cyan),transparent);"></div>
+
+    <div class="slide-content">
+      <h2 style="margin-bottom:var(--space-xl);visibility:visible;">
+        We spent decades making <span class="text-gradient">humans</span> act like machines...
+      </h2>
+
+      <!-- Three-column comparison: Left card | ≡ connectors | Right card -->
+      <div class="playbook-compare" style="margin-bottom:var(--space-xl);">
+        <!-- Left: How We Train Employees (always visible) -->
+        <div class="comparison-card comparison-card--gold" style="visibility:visible;">
+          <h4 class="accent-gold" style="margin-bottom:var(--space-md);">🧠 Human System</h4>
+          <ul class="playbook-list">
+            <li><span class="code-pill" style="color:var(--accent-gold);border-color:var(--accent-gold);">SOPs</span> Standard Operating Procedures</li>
+            <li><span class="code-pill" style="color:var(--accent-gold);border-color:var(--accent-gold);">Trainings</span> On-the-job examples &amp; shadowing</li>
+            <li><span class="code-pill" style="color:var(--accent-gold);border-color:var(--accent-gold);">Roles</span> Specialized roles with narrow scope</li>
+            <li><span class="code-pill" style="color:var(--accent-gold);border-color:var(--accent-gold);">Reviews</span> Four-eyes peer review</li>
+            <li><span class="code-pill" style="color:var(--accent-gold);border-color:var(--accent-gold);">Evals</span> Performance reviews</li>
+          </ul>
+          <p style="margin-top:var(--space-md);font-size:var(--fs-small);font-style:italic;margin-bottom:0;">
+            → Humans were the cheapest, most reliable agents for tasks machines couldn’t handle, namely, what's the right thing to do in a given situation?
+          </p>
+        </div>
+
+        <!-- Connectors: ≡ symbols (appear on step 2) -->
+        <div class="playbook-connectors" data-reveal-step="2" data-reveal-from="bottom" style="opacity:0;transform:translateY(40px);">
+          <div class="playbook-connector">≡</div>
+          <div class="playbook-connector">≡</div>
+          <div class="playbook-connector">≡</div>
+          <div class="playbook-connector">≡</div>
+          <div class="playbook-connector">≡</div>
+        </div>
+
+        <!-- Right: How We Train AI Now (appears on step 2) -->
+        <div class="comparison-card comparison-card--cyan" data-reveal-step="2" data-reveal-from="right" style="opacity:0;transform:translateX(60px);">
+          <h4 class="accent-cyan" style="margin-bottom:var(--space-md);">🤖 Agent System</h4>
+          <ul class="playbook-list">
+            <li><span class="code-pill" style="color:var(--accent-cyan);border-color:var(--accent-cyan);">Prompts</span> System prompts &amp; context documents</li>
+            <li><span class="code-pill" style="color:var(--accent-cyan);border-color:var(--accent-cyan);">Examples</span> Few-shot examples &amp; fine-tuning</li>
+            <li><span class="code-pill" style="color:var(--accent-cyan);border-color:var(--accent-cyan);">Agents</span> Specialized agents with narrow scope</li>
+            <li><span class="code-pill" style="color:var(--accent-cyan);border-color:var(--accent-cyan);">Reviews</span> AI reviewing AI output</li>
+            <li><span class="code-pill" style="color:var(--accent-cyan);border-color:var(--accent-cyan);">Evals</span> Evals &amp; benchmarks</li>
+          </ul>
+          <p style="margin-top:var(--space-md);font-size:var(--fs-heading);margin-bottom:0;">
+            ... Now we're making <span class="text-gradient">machines</span> act like humans.
+          </p><p>&nbsp;</p>
+          <p style="margin-top:var(--space-md);font-size:var(--fs-small);font-style:italic;margin-bottom:0;">
+            → Who owns the digital workforce?
+          </p>
+          
+        </div>
+      </div>
+
+      <!-- "Operating model" arrow line (appears on step 2) -->
+      <div data-reveal-step="2" data-reveal-from="bottom" style="opacity:0;transform:translateY(40px);text-align:center;margin-bottom:var(--space-lg);">
+        <p style="font-family:var(--font-mono);font-size:var(--fs-small);color:var(--text-secondary);letter-spacing:0.08em;margin:0 0 var(--space-xs) 0;">
+          Operating model
+        </p>
+        <svg viewBox="0 0 800 38" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:800px;height:auto;display:block;margin:0 auto;">
+          <defs>
+            <linearGradient id="steer-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--accent-gold)"/>
+              <stop offset="100%" stop-color="var(--accent-cyan)"/>
+            </linearGradient>
+            <linearGradient id="steer-grad-fill" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--accent-gold)"/>
+              <stop offset="100%" stop-color="var(--accent-cyan)"/>
+            </linearGradient>
+          </defs>
+          <!-- Tapered line: thin on left, thick on right -->
+          <polygon points="40,17 760,12 760,26 40,21" fill="url(#steer-grad)" opacity="0.85"/>
+          <!-- Right arrowhead (cyan) -->
+          <polygon points="800,19 760,6 760,32" fill="var(--accent-cyan)"/>
+        </svg>
+      </div>
+
+      <!-- Closing banner (appears on step 3) -->
+      <blockquote data-reveal-step="2" data-reveal-from="bottom" style="opacity:0;transform:translateY(40px);margin-top:var(--space-lg);">
+        If our agentic workforce runs 10x faster... <p></p>
+        What implications does that have on our 'human based' processes, teams, and platforms? <p></p>
+      </blockquote>
+    </div>
+  </section>

@@ -1,0 +1,456 @@
+/* ============================================
+   SDLC MATRIX — Shared styles for Section 04
+   Concepts A, B, C
+   ============================================ */
+
+/* ── Matrix Grid Container ── */
+.sdlc-matrix {
+  width: 100%;
+  max-width: var(--content-max);
+  display: grid;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+}
+
+/* ── Row Labels (left side) ── */
+.sdlc-matrix__row-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  white-space: nowrap;
+  min-width: 48px;
+}
+
+.sdlc-matrix__row-label--agents { color: var(--text-muted); }
+.sdlc-matrix__row-label--flow { color: var(--text-secondary); }
+.sdlc-matrix__row-label--ai { color: var(--accent-cyan); }
+.sdlc-matrix__row-label--human { color: var(--accent-gold); }
+
+/* ── Phase Group Headers (DEFINE, DESIGN, BUILD, SHIP) ── */
+.sdlc-phase-bar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+
+.sdlc-phase {
+  padding: 6px var(--space-sm);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-black);
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.sdlc-phase--define { grid-column: span 1; }
+.sdlc-phase--design { grid-column: span 2; }
+.sdlc-phase--build  { grid-column: span 2; }
+.sdlc-phase--ship   { grid-column: span 2; }
+
+.sdlc-phase--define {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 212, 255, 0.05));
+  border: 1px solid rgba(0, 212, 255, 0.25);
+}
+.sdlc-phase--design {
+  background: linear-gradient(135deg, rgba(0, 230, 118, 0.15), rgba(0, 230, 118, 0.05));
+  border: 1px solid rgba(0, 230, 118, 0.25);
+}
+.sdlc-phase--build {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(0, 212, 255, 0.05));
+  border: 1px solid rgba(0, 212, 255, 0.25);
+}
+.sdlc-phase--ship {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.15), rgba(255, 193, 7, 0.05));
+  border: 1px solid rgba(255, 193, 7, 0.25);
+}
+
+/* ── Sub-Activity Row (Product, Architecture, etc.) ── */
+.sdlc-activities {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+
+.sdlc-activity {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 6px 4px;
+  text-align: center;
+  position: relative;
+}
+
+.sdlc-activity__name {
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+}
+
+.sdlc-activity__time {
+  font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+  color: var(--accent-gold);
+  margin-top: 2px;
+  transition: opacity 0.6s var(--ease-smooth), transform 0.4s var(--ease-smooth);
+}
+
+.sdlc-activity__time.faded {
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* ── Agent Icons Row ── */
+.sdlc-agents {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+
+.sdlc-agent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 2px;
+}
+
+.sdlc-agent__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: border-color 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth);
+}
+
+.sdlc-agent__icon.active {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+}
+
+.sdlc-agent__label {
+  font-size: clamp(0.65rem, 0.9vw, 0.8rem);
+  font-weight: var(--fw-bold);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ── AI Delivers Grid ── */
+.sdlc-delivers {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+
+.sdlc-delivers__col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sdlc-delivers__cell {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.08), rgba(0, 212, 255, 0.02));
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  border-radius: var(--radius-sm);
+  padding: 5px 6px;
+  text-align: center;
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+  color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+  transition: opacity 0.5s var(--ease-smooth), transform 0.5s var(--ease-smooth);
+}
+
+/* ── Human Decides Grid ── */
+.sdlc-decides {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: 100%;
+  position: relative;
+  background: linear-gradient(
+    to right,
+    rgba(0, 212, 255, 0.14) 0%,
+    rgba(0, 212, 255, 0.08) 25%,
+    rgba(128, 136, 199, 0.04) 50%,
+    rgba(255, 61, 142, 0.08) 75%,
+    rgba(255, 61, 142, 0.14) 100%
+  );
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.sdlc-decides__col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sdlc-decides__cell {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: var(--radius-sm);
+  padding: 5px 6px;
+  text-align: center;
+  font-size: clamp(0.7rem, 1vw, 0.9rem);
+  color: var(--text-secondary);
+  font-weight: var(--fw-medium);
+}
+
+/* Left columns (Business side) get cyan tint on border */
+.sdlc-decides__col:nth-child(-n+3) .sdlc-decides__cell {
+  border-color: rgba(0, 212, 255, 0.18);
+}
+
+/* Right columns (IT side) get magenta tint on border */
+.sdlc-decides__col:nth-child(n+5) .sdlc-decides__cell {
+  border-color: rgba(255, 61, 142, 0.18);
+}
+
+/* ── Business ↔ IT Legend ── */
+.sdlc-decides-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.85vw, 0.75rem);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.sdlc-decides-legend__business {
+  color: rgba(0, 212, 255, 0.9);
+  font-weight: var(--fw-bold);
+}
+
+.sdlc-decides-legend__arrow {
+  background: linear-gradient(to right, rgba(0, 212, 255, 0.6), rgba(255, 61, 142, 0.6));
+  height: 2px;
+  width: 40px;
+  border-radius: 1px;
+}
+
+.sdlc-decides-legend__it {
+  color: rgba(255, 61, 142, 0.9);
+  font-weight: var(--fw-bold);
+}
+
+/* ── Visual Separator: Human Decides row ── */
+[data-matrix-row="decides"] {
+  margin-top: var(--space-md) !important;
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+/* ── Total Time Display ── */
+.sdlc-total {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  padding: var(--space-sm) 0;
+  transition: all 0.6s var(--ease-smooth);
+}
+
+.sdlc-total--traditional .sdlc-total__value { color: var(--accent-red); font-weight: var(--fw-bold); }
+.sdlc-total--compressed .sdlc-total__value { color: var(--accent-green); font-weight: var(--fw-bold); }
+
+/* ── Matrix With Row Labels Layout ── */
+.sdlc-matrix-layout {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 6px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.sdlc-matrix-layout__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ═══════════════════════════════════════
+   CONCEPT A — Layered Reveal specifics
+   ═══════════════════════════════════════ */
+
+.concept-a .sdlc-matrix-layout {
+  margin-top: var(--space-md);
+}
+
+/* ═══════════════════════════════════════
+   CONCEPT B — Compress & Regroup specifics
+   ═══════════════════════════════════════ */
+
+/* Traditional expanded: 8 individual boxes */
+.concept-b .sdlc-trad-pipeline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: var(--space-sm);
+}
+
+.concept-b .sdlc-trad-box {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 193, 7, 0.2);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+  text-align: center;
+  position: relative;
+}
+
+.concept-b .sdlc-trad-box__name {
+  font-family: var(--font-mono);
+  font-size: clamp(0.6rem, 0.85vw, 0.78rem);
+  color: var(--text-primary);
+  font-weight: var(--fw-semibold);
+}
+
+.concept-b .sdlc-trad-box__time {
+  font-size: clamp(0.5rem, 0.65vw, 0.6rem);
+  color: var(--accent-gold);
+  margin-top: 2px;
+}
+
+.concept-b .sdlc-trad-arrow {
+  color: var(--text-muted);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Phase bracket labels */
+.concept-b .sdlc-phase-brackets {
+  display: flex;
+  gap: 4px;
+  margin-bottom: var(--space-xs);
+}
+
+.concept-b .sdlc-phase-bracket {
+  font-family: var(--font-mono);
+  font-size: clamp(0.5rem, 0.7vw, 0.6rem);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 2px 0;
+}
+
+.concept-b .sdlc-phase-bracket--define { flex: 1; }
+.concept-b .sdlc-phase-bracket--design { flex: 2; }
+.concept-b .sdlc-phase-bracket--build { flex: 2; }
+.concept-b .sdlc-phase-bracket--ship { flex: 3; }
+
+/* ═══════════════════════════════════════
+   CONCEPT C — Dashboard Illuminate specifics
+   ═══════════════════════════════════════ */
+
+/* Dimmed skeleton state */
+.concept-c .sdlc-matrix-skeleton {
+  position: relative;
+}
+
+.concept-c .sdlc-dim {
+  opacity: 0.1;
+  transition: opacity 0.8s var(--ease-smooth);
+}
+
+.concept-c .sdlc-dim.sdlc-lit {
+  opacity: 1;
+}
+
+/* Column cascade animation */
+.concept-c .sdlc-delivers__cell,
+.concept-c .sdlc-agent {
+  transition: opacity 0.6s var(--ease-smooth), transform 0.4s var(--ease-smooth);
+}
+
+/* Cascade delay per column (applied via inline style or data attr) */
+.concept-c [data-cascade-col="1"] { transition-delay: 0s; }
+.concept-c [data-cascade-col="2"] { transition-delay: 0.08s; }
+.concept-c [data-cascade-col="3"] { transition-delay: 0.16s; }
+.concept-c [data-cascade-col="4"] { transition-delay: 0.24s; }
+.concept-c [data-cascade-col="5"] { transition-delay: 0.32s; }
+.concept-c [data-cascade-col="6"] { transition-delay: 0.4s; }
+.concept-c [data-cascade-col="7"] { transition-delay: 0.48s; }
+
+/* Wave sweep glow effect */
+@keyframes column-sweep {
+  0% { box-shadow: none; }
+  50% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+  100% { box-shadow: none; }
+}
+
+.concept-c .sdlc-delivers__cell.sweep {
+  animation: column-sweep 0.6s ease-out;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .sdlc-activities,
+  .sdlc-agents,
+  .sdlc-delivers,
+  .sdlc-decides {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .sdlc-agent__icon {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+
+  .sdlc-matrix__row-label {
+    font-size: 0.5rem;
+    min-width: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sdlc-matrix-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sdlc-matrix__row-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    padding: 2px 0;
+    font-size: 0.55rem;
+  }
+
+  .sdlc-activities,
+  .sdlc-agents,
+  .sdlc-delivers,
+  .sdlc-decides {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

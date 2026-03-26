@@ -1,0 +1,237 @@
+<!-- Section 4A: AI Engineering Lifecycle — Concept A: Layered Reveal -->
+<!--
+    SOURCES:
+    [1] Anthropic — "Building Effective Agents" (Dec 2024)
+        https://www.anthropic.com/engineering/building-effective-agents
+    [2] Chip Huyen — "AI Engineering" / Agents chapter (Jan 2025)
+        https://huyenchip.com/2025/01/07/agents.html
+    [3] Andrew Ng / DeepLearning.AI — "Agentic Design Patterns" (Mar 2024)
+        https://www.deeplearning.ai/the-batch/how-agents-can-improve-llm-performance/
+    [4] Yan, Bischof, Frye et al. — "What We Learned from a Year of Building with LLMs" (May 2024)
+        https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-i/
+        https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-ii/
+    [5] a16z — "Emerging Architectures for LLM Applications" (Jun 2023)
+        https://a16z.com/emerging-architectures-for-llm-applications/
+    [6] Xi et al. — "The Rise and Potential of Large Language Model Based Agents: A Survey" (Sep 2023)
+        https://arxiv.org/abs/2309.07864
+-->
+<section class="slide-section slide-section--scrollytelling concept-a" data-title="AI Engineering Lifecycle" data-scrollytelling-steps="4">
+    <div class="bg-dots"></div>
+    <div class="bg-gradient-blob float-slow" style="width:600px;height:600px;top:-150px;right:-200px;background:radial-gradient(circle,var(--glow-cyan),transparent);"></div>
+    <div class="bg-gradient-blob float-medium" style="width:400px;height:400px;bottom:-100px;left:-120px;background:radial-gradient(circle,var(--glow-magenta),transparent);"></div>
+
+    <div class="slide-content">
+      <h2 class="anim anim-fade-up" style="margin-bottom:var(--space-xs);">
+        The <span class="text-gradient">Agent Engineering Lifecycle</span>
+      </h2>
+      <p class="anim anim-fade-up" style="margin-bottom:var(--space-xl);">
+        Evaluation speed is all that matters, requiring Business & IT to work tightly together to compress the lifecycle from weeks to days.
+      </p>
+        <!-- STEP 1: Lifecycle Flow + Phase boxes -->
+        <div class="sdlc-matrix-layout" style="visibility:visible;opacity:1;">
+            <!-- Row label: Lifecycle -->
+            <div class="sdlc-matrix__row-label sdlc-matrix__row-label--flow">Lifecycle<br>Phase</div>
+            <div class="sdlc-matrix-layout__body">
+                <!-- Phase bar -->
+                <div class="sdlc-phase-bar">
+                    <div class="sdlc-phase sdlc-phase--define">Discover</div>
+                    <div class="sdlc-phase sdlc-phase--design">Design</div>
+                    <div class="sdlc-phase sdlc-phase--build">Build</div>
+                    <div class="sdlc-phase sdlc-phase--ship">Operate</div>
+                </div>
+                <!-- Activity boxes — 7 lifecycle stages -->
+                <div class="sdlc-activities">
+                    <div class="sdlc-activity">
+                        <div class="sdlc-activity__name">Problem Definition</div>
+                    </div>
+                    <div class="sdlc-activity">
+                        <div class="sdlc-activity__name">Data &amp; Knowledge</div>
+                    </div>
+                    <div class="sdlc-activity">
+                        <div class="sdlc-activity__name">Model &amp; Prompt</div>
+                    </div>
+                    <div class="sdlc-activity">
+                        <div class="sdlc-activity__name">Agent Design</div>
+                    </div>
+                    <div class="sdlc-activity">
+                        <div class="sdlc-activity__name">Evaluation</div>
+                    </div>
+                    <div class="sdlc-activity">
+                        <div class="sdlc-activity__name">Deployment</div>
+                    </div>
+                    <div class="sdlc-activity">
+                        <div class="sdlc-activity__name">Monitoring</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: Roles row + Deliverables grid -->
+        <div data-reveal-step="2" data-reveal-from="bottom" style="opacity:0;transform:translateY(40px);">
+            <div class="sdlc-matrix-layout" style="margin-top:var(--space-sm);">
+                <!-- Row label: AI Agents -->
+                <div class="sdlc-matrix__row-label sdlc-matrix__row-label--agents">AI<br>Agents</div>
+                <div class="sdlc-matrix-layout__body">
+                    <div class="sdlc-agents">
+                        <div class="sdlc-agent">
+                            <div class="sdlc-agent__icon active">🎯</div>
+                            <div class="sdlc-agent__label">Product<br>Owner</div>
+                        </div>
+                        <div class="sdlc-agent">
+                            <div class="sdlc-agent__icon active">📊</div>
+                            <div class="sdlc-agent__label">Data<br>Engineer</div>
+                        </div>
+                        <div class="sdlc-agent">
+                            <div class="sdlc-agent__icon active">🧠</div>
+                            <div class="sdlc-agent__label">AI<br>Engineer</div>
+                        </div>
+                        <div class="sdlc-agent">
+                            <div class="sdlc-agent__icon active">🏗️</div>
+                            <div class="sdlc-agent__label">Agent<br>Architect</div>
+                        </div>
+                        <div class="sdlc-agent">
+                            <div class="sdlc-agent__icon active">✅</div>
+                            <div class="sdlc-agent__label">Eval<br>Engineer</div>
+                        </div>
+                        <div class="sdlc-agent">
+                            <div class="sdlc-agent__icon active">🔗</div>
+                            <div class="sdlc-agent__label">Platform<br>Engineer</div>
+                        </div>
+                        <div class="sdlc-agent">
+                            <div class="sdlc-agent__icon active">📈</div>
+                            <div class="sdlc-agent__label">MLOps<br>Engineer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sdlc-matrix-layout" style="margin-top:4px;">
+                <!-- Row label: Deliverables -->
+                <div class="sdlc-matrix__row-label sdlc-matrix__row-label--ai">Deliver-<br>ables</div>
+                <div class="sdlc-matrix-layout__body">
+                    <div class="sdlc-delivers">
+                        <!-- Problem Definition col -->
+                        <div class="sdlc-delivers__col">
+                            <div class="sdlc-delivers__cell">Use-Case Brief</div>
+                            <div class="sdlc-delivers__cell">Success Criteria</div>
+                            <div class="sdlc-delivers__cell">Feasibility Study</div>
+                        </div>
+                        <!-- Data & Knowledge col -->
+                        <div class="sdlc-delivers__col">
+                            <div class="sdlc-delivers__cell">Data Pipelines</div>
+                            <div class="sdlc-delivers__cell">RAG Architecture</div>
+                            <div class="sdlc-delivers__cell">Knowledge Base</div>
+                        </div>
+                        <!-- Model & Prompt col -->
+                        <div class="sdlc-delivers__col">
+                            <div class="sdlc-delivers__cell">Model Benchmarks</div>
+                            <div class="sdlc-delivers__cell">Prompt Templates</div>
+                            <div class="sdlc-delivers__cell">Tool Specifications</div>
+                        </div>
+                        <!-- Agent Design col -->
+                        <div class="sdlc-delivers__col">
+                            <div class="sdlc-delivers__cell">Agent Architecture</div>
+                            <div class="sdlc-delivers__cell">Tool Inventory</div>
+                            <div class="sdlc-delivers__cell">Memory Design</div>
+                        </div>
+                        <!-- Evaluation col -->
+                        <div class="sdlc-delivers__col">
+                            <div class="sdlc-delivers__cell">Eval Test Suites</div>
+                            <div class="sdlc-delivers__cell">Offline Benchmarks</div>
+                            <div class="sdlc-delivers__cell">LLM-as-Judge</div>
+                        </div>
+                        <!-- Deployment col -->
+                        <div class="sdlc-delivers__col">
+                            <div class="sdlc-delivers__cell">API Endpoints</div>
+                            <div class="sdlc-delivers__cell">Guardrails</div>
+                            <div class="sdlc-delivers__cell">CI/CD Pipelines</div>
+                        </div>
+                        <!-- Monitoring col -->
+                        <div class="sdlc-delivers__col">
+                            <div class="sdlc-delivers__cell">Drift Detection</div>
+                            <div class="sdlc-delivers__cell">Cost Reports</div>
+                            <div class="sdlc-delivers__cell">Quality Dashboards</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 10x acceleration line -->
+            <div style="display:flex;align-items:center;gap:var(--space-sm);margin-top:var(--space-lg);margin-bottom:var(--space-sm);opacity:0;transform:translateY(40px);" data-reveal-step="2" data-reveal-from="bottom">
+                <div style="flex:1;height:2px;background:linear-gradient(to right,transparent,var(--accent-green));"></div>
+                <span style="font-family:var(--font-mono);font-size:var(--fs-subtitle);font-weight:var(--fw-black);color:var(--accent-green);letter-spacing:0.05em;text-shadow:0 0 20px rgba(0,230,118,0.4);">10×</span>
+                <div style="flex:1;height:2px;background:linear-gradient(to left,transparent,var(--accent-green));"></div>
+            </div>
+
+        <!-- STEP 3: Human Decides row -->
+        <div data-reveal-step="3" data-reveal-from="bottom" style="opacity:0;transform:translateY(40px);margin-top: var(--space-xl);">
+            <div class="sdlc-matrix-layout" style="margin-top:4px;">
+                <!-- Row label: Human Decides -->
+                <div class="sdlc-matrix__row-label sdlc-matrix__row-label--human">Human<br>Decides</div>
+                <div class="sdlc-matrix-layout__body">
+                    <div class="sdlc-decides">
+                        <!-- Problem Definition col -->
+                        <div class="sdlc-decides__col">
+                            <div class="sdlc-decides__cell">Scope</div>
+                            <div class="sdlc-decides__cell">ROI</div>
+                        </div>
+                        <!-- Data & Knowledge col -->
+                        <div class="sdlc-decides__col">
+                            <div class="sdlc-decides__cell">Sources</div>
+                            <div class="sdlc-decides__cell">Compliance</div>
+                        </div>
+                        <!-- Model & Prompt col -->
+                        <div class="sdlc-decides__col">
+                            <div class="sdlc-decides__cell">Model Choice</div>
+                            <div class="sdlc-decides__cell">Cost vs Quality</div>
+                        </div>
+                        <!-- Agent Design col -->
+                        <div class="sdlc-decides__col">
+                            <div class="sdlc-decides__cell">Autonomy Level</div>
+                            <div class="sdlc-decides__cell">Safety Bounds</div>
+                        </div>
+                        <!-- Evaluation col -->
+                        <div class="sdlc-decides__col">
+                            <div class="sdlc-decides__cell">Quality Bar</div>
+                            <div class="sdlc-decides__cell">Go / No-Go</div>
+                        </div>
+                        <!-- Deployment col -->
+                        <div class="sdlc-decides__col">
+                            <div class="sdlc-decides__cell">Rollout</div>
+                            <div class="sdlc-decides__cell">Access Control</div>
+                        </div>
+                        <!-- Monitoring col -->
+                        <div class="sdlc-decides__col">
+                            <div class="sdlc-decides__cell">Retrain Triggers</div>
+                            <div class="sdlc-decides__cell">Budget</div>
+                        </div>
+                    </div>
+                    <!-- Business ↔ IT Legend -->
+                    <div class="sdlc-decides-legend">
+                        <span class="sdlc-decides-legend__business">◀ Business</span>
+                        <span class="sdlc-decides-legend__arrow"></span>
+                        <span class="sdlc-decides-legend__it">IT ▶</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 4: Key insight + blockquote + sources -->
+        <div data-reveal-step="4" data-reveal-from="bottom" style="opacity:0;transform:translateY(40px);">
+            <!-- Continuous loop line -->
+            <div style="display:flex;align-items:center;gap:var(--space-sm);margin-top:var(--space-lg);margin-bottom:var(--space-sm);">
+                <div style="flex:1;height:2px;background:linear-gradient(to right,transparent,var(--accent-green));"></div>
+                <span style="font-family:var(--font-mono);font-size:var(--fs-subtitle);font-weight:var(--fw-black);color:var(--accent-green);letter-spacing:0.05em;text-shadow:0 0 20px rgba(0,230,118,0.4);">∞ Loop</span>
+                <div style="flex:1;height:2px;background:linear-gradient(to left,transparent,var(--accent-green));"></div>
+            </div>
+
+            <blockquote style="margin-top:var(--space-sm);">
+                Quality is a function of iteration speed. That means moving roles to where the context lives, not where execution happens.
+            </blockquote>
+
+            <p style="margin-top:var(--space-md);font-size:clamp(0.6rem,0.85vw,0.75rem);color:var(--text-muted);font-family:var(--font-mono);line-height:1.6;">
+                Sources: Anthropic "Building Effective Agents" (2024) · Chip Huyen "AI Engineering" (2025) · Yan et al. "Building with LLMs" (2024, O'Reilly) · a16z "LLM App Stack" (2023) · Andrew Ng "Agentic Design Patterns" (2024)
+            </p>
+        </div>
+    </div>
+</section>

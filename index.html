@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>After Code — The Enterprise in the Age of Autonomous Agents</title>
+  <meta name="description" content="A Practitioner's View on AI, Work & the Future of Systems.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/diagrams.css">
+  <link rel="stylesheet" href="css/sdlc-matrix.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/nav.css">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <!-- Mermaid -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     PRESENTATION CONTAINER
+     8-slide deck (with 3 SDLC concepts):
+       1. Opening
+       2. The Oldest Loop (humans ↔ machines)
+       3. AI-Powered Engineering Teams
+       4a. Compressing the SDLC — Concept A: Layered Reveal
+       4b. Compressing the SDLC — Concept B: Compress & Regroup
+       4c. Compressing the SDLC — Concept C: Dashboard Illuminate
+       5. Uniform Standards at Scale
+       6. ACME Case Study
+     ============================================================ -->
+<div id="presentation">
+  <!-- Sections injected here by the loader -->
+</div>
+
+<!-- Section Loader -->
+<script>
+  const SECTIONS = [
+    'sections/01-opening.html',
+    'sections/02-oldest-loop.html',
+    'sections/03-compressing-sdlc.html',
+    'sections/05-uniform-standards.html',
+    'sections/06-acme-case-study.html',
+    //'sections/04-ai-powered-teams.html',
+    'sections/07-platform-stack.html',
+  ];
+
+  (async function loadSections() {
+    const container = document.getElementById('presentation');
+
+    const fetches = SECTIONS.map(url =>
+      fetch(url).then(res => {
+        if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
+        return res.text();
+      })
+    );
+
+    try {
+      const fragments = await Promise.all(fetches);
+
+      fragments.forEach(html => {
+        container.insertAdjacentHTML('beforeend', html);
+      });
+
+      // Initialize the app
+      const { Navigation } = await import('./js/navigation.js');
+      const { Animations } = await import('./js/animations.js');
+      const { initDiagrams } = await import('./js/diagrams.js');
+
+      window.nav = new Navigation(container);
+      window.anims = new Animations(container);
+      initDiagrams();
+      window.goTo = (i) => window.nav.goTo(i);
+
+    } catch (err) {
+      console.error('Section loader error:', err);
+      container.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#ff5252;font-family:monospace;padding:2rem;text-align:center;">
+          <div>
+            <h2>⚠️ Failed to load presentation sections</h2>
+            <p>${err.message}</p>
+            <p style="color:#888;font-size:0.85rem;margin-top:1rem;">
+              Make sure you're serving this from an HTTP server (not file://).<br>
+              Try: <code>python -m http.server 8096</code>
+            </p>
+          </div>
+        </div>`;
+    }
+  })();
+</script>
+
+</body>
+</html>

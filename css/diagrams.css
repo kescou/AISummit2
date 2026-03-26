@@ -1,0 +1,701 @@
+/* ============================================
+   CUSTOM CSS DIAGRAMS
+   ============================================ */
+
+/* ── Evolution Staircase (Slide 01) ── */
+.staircase {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 280px;
+  padding: var(--space-md);
+}
+
+.staircase__step {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent-cyan), rgba(0, 212, 255, 0.2));
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-sm);
+  min-width: 0;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.staircase__step:nth-child(1) { height: 12%; }
+.staircase__step:nth-child(2) { height: 22%; }
+.staircase__step:nth-child(3) { height: 34%; }
+.staircase__step:nth-child(4) { height: 48%; }
+.staircase__step:nth-child(5) { height: 58%; }
+.staircase__step:nth-child(6) { height: 70%; }
+.staircase__step:nth-child(7) { height: 82%; }
+.staircase__step:nth-child(8) { height: 96%; }
+
+.staircase__label {
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  color: var(--bg-primary);
+  font-weight: var(--fw-bold);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── S-Curve (Slide 06) ── */
+.s-curve-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  overflow: hidden;
+}
+
+.s-curve-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.s-curve-svg .curve-path {
+  fill: none;
+  stroke: var(--accent-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.s-curve-svg .phase-line {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+  stroke-dasharray: 5 5;
+}
+
+.s-curve-svg .threshold-line {
+  stroke: var(--accent-gold);
+  stroke-width: 2;
+  stroke-dasharray: 8 4;
+}
+
+.s-curve-marker {
+  position: absolute;
+  background: var(--accent-magenta);
+  color: white;
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  font-weight: var(--fw-bold);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ── Three-Layer Stack (Slide 07) ── */
+.stack-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.stack-layer {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stack-layer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.stack-layer--ui::before { background: var(--accent-cyan); }
+.stack-layer--logic::before { background: var(--accent-gold); }
+.stack-layer--data::before { background: var(--accent-magenta); }
+
+.stack-layer__label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-xs);
+}
+
+.stack-layer--ui .stack-layer__label { color: var(--accent-cyan); }
+.stack-layer--logic .stack-layer__label { color: var(--accent-gold); }
+.stack-layer--data .stack-layer__label { color: var(--accent-magenta); }
+
+.stack-layer__desc {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* ── Magic Triangle (Slide 09) ── */
+.magic-triangle {
+  position: relative;
+  width: 280px;
+  height: 250px;
+  margin: 0 auto;
+}
+
+.magic-triangle svg {
+  width: 100%;
+  height: 100%;
+}
+
+.magic-triangle .tri-path {
+  fill: none;
+  stroke: var(--accent-cyan);
+  stroke-width: 2;
+}
+
+.magic-triangle .tri-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: var(--fw-bold);
+  fill: var(--text-primary);
+  text-anchor: middle;
+}
+
+.magic-triangle .tri-center {
+  font-size: 0.65rem;
+  fill: var(--accent-magenta);
+  text-anchor: middle;
+  font-weight: var(--fw-semibold);
+}
+
+/* ── Cost Bar (Slide 04) ── */
+.cost-bar {
+  height: 40px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  margin: var(--space-md) 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cost-bar__segment {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  transition: width 1.5s var(--ease-smooth);
+  white-space: nowrap;
+}
+
+.cost-bar__segment--dev {
+  background: var(--accent-cyan);
+  color: var(--bg-primary);
+  width: 25%;
+}
+
+.cost-bar__segment--maint {
+  background: var(--accent-red);
+  color: white;
+  width: 75%;
+}
+
+/* ── Compiler Pipeline (Slide 03) ── */
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pipeline__node {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  min-width: 120px;
+}
+
+.pipeline__node-label {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.pipeline__node-sub {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.pipeline__arrow {
+  font-size: 1.2rem;
+  color: var(--accent-cyan);
+  padding: 0 var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* ── Context Hub ── */
+.context-hub {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 0 auto;
+}
+
+.context-hub__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-gold), rgba(255, 193, 7, 0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-black);
+  font-size: 0.8rem;
+  color: var(--bg-primary);
+  z-index: 2;
+}
+
+.context-hub__node {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.context-hub__node:nth-child(2) { top: 5%; left: 50%; transform: translateX(-50%); }
+.context-hub__node:nth-child(3) { top: 25%; right: 0; }
+.context-hub__node:nth-child(4) { bottom: 25%; right: 0; }
+.context-hub__node:nth-child(5) { bottom: 5%; left: 50%; transform: translateX(-50%); }
+.context-hub__node:nth-child(6) { bottom: 25%; left: 0; }
+.context-hub__node:nth-child(7) { top: 25%; left: 0; }
+
+/* ── Four Pillars Visual ── */
+.pillar-bar {
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* ── Before/After Architecture ── */
+.architecture-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.architecture-compare__arrow {
+  font-size: 2rem;
+  color: var(--accent-cyan);
+}
+
+.arch-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.arch-layer {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  font-size: var(--fs-small);
+}
+
+.arch-layer:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.arch-layer:last-child { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+
+/* ── Funnel Diagram ── */
+.funnel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.funnel__stage {
+  text-align: center;
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-sm);
+  transition: width 1s var(--ease-smooth);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   PLAYBOOK COMPARISON — Slide 01b
+   Three-column: left card | ≡ connectors | right card
+   ═══════════════════════════════════════════════════ */
+
+.playbook-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-md);
+  align-items: stretch;
+}
+
+.playbook-connectors {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding-top: 3.5rem; /* offset for card header */
+}
+
+.playbook-connector {
+  font-family: var(--font-mono);
+  font-size: var(--fs-heading);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.8rem; /* match row height */
+}
+
+/* Constraint list reused for playbook rows */
+.playbook-list {
+  list-style: none;
+  padding: 0;
+}
+
+.playbook-list li {
+  padding: var(--space-sm) 0;
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 2.8rem;
+}
+
+.playbook-list li:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 1024px) {
+  .playbook-compare {
+    grid-template-columns: 1fr;
+  }
+  .playbook-connectors {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLLYTELLING — Platform Stack (Slide 08)
+   Step-based: each wheel event = one step transition
+   ═══════════════════════════════════════════════════ */
+
+/* ── Wrapper: side-by-side diagram + narrative ── */
+.scrollytelling-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  height: 100%;
+  align-items: center;
+}
+
+/* ── Diagram column ── */
+.stack-diagram-pinned {
+  position: relative;
+}
+
+.stack-diagram-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-lg);
+}
+
+/* Container for stack layers — relative for absolute extensions */
+.stack-layers-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 10px 0 10px; /* room for left/right extensions */
+}
+
+/* ── Layer V2 (Scrollytelling Stack) ── */
+.stack-layer-v2 {
+  opacity: 0;
+  transform: scale(0.92) translateY(10px);
+  transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+  position: relative;
+  z-index: 1;
+}
+
+.stack-layer-v2.visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.stack-layer-v2__boxes {
+  display: flex;
+  gap: 8px;
+}
+
+/* ── App Portfolio: full-width badges ── */
+.stack-layer-v2__boxes--fullwidth {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.stack-layer-v2__boxes--gateway {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.stack-layer-v2__box {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.stack-layer-v2__box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+/* Color variants */
+.stack-layer-v2__box--magenta { border-color: rgba(255, 61, 142, 0.3); }
+.stack-layer-v2__box--magenta::before { background: var(--accent-magenta); }
+
+.stack-layer-v2__box--cyan { border-color: rgba(0, 212, 255, 0.3); }
+.stack-layer-v2__box--cyan::before { background: var(--accent-cyan); }
+
+.stack-layer-v2__box--purple { border-color: rgba(179, 136, 255, 0.3); }
+.stack-layer-v2__box--purple::before { background: var(--accent-purple); }
+
+.stack-layer-v2__box--gold { border-color: rgba(255, 193, 7, 0.3); }
+.stack-layer-v2__box--gold::before { background: var(--accent-gold); }
+
+.stack-layer-v2__box--orange { border-color: rgba(255, 145, 0, 0.3); }
+.stack-layer-v2__box--orange::before { background: var(--accent-orange); }
+
+.stack-layer-v2__box--red { border-color: rgba(255, 82, 82, 0.3); }
+.stack-layer-v2__box--red::before { background: var(--accent-red); }
+
+.stack-layer-v2__box--grey {
+  border-color: rgba(255, 255, 255, 0.06);
+  opacity: 0.4;
+}
+.stack-layer-v2__box--grey::before { background: rgba(255, 255, 255, 0.15); }
+.stack-layer-v2__box--grey .stack-layer-v2__label { color: var(--text-muted); }
+.stack-layer-v2__box--grey .stack-layer-v2__sub { color: var(--text-muted); }
+
+.stack-layer-v2__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stack-layer-v2__sub {
+  display: block;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* App portfolio badges */
+.stack-layer-v2__app-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid rgba(0, 230, 118, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+  font-size: var(--fs-small);
+  font-family: var(--font-mono);
+  color: var(--accent-green);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+/* ── Data Fabric: LEFT extension ── */
+.stack-layer-v2--data-fabric {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translateX(-100%) translateX(-4px) scale(0.92);
+  width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1;
+}
+
+.stack-layer-v2--data-fabric.visible {
+  opacity: 1;
+  transform: translateX(-100%) translateX(-4px) scale(1);
+}
+
+.stack-extension-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stack-extension-boxes .stack-layer-v2__box {
+  flex: none;
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+}
+
+/* Data Fabric band */
+.stack-layer-v2__band {
+  background: linear-gradient(90deg, var(--accent-orange), rgba(255, 145, 0, 0.3));
+  color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  text-align: center;
+  padding: 4px var(--space-md);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Responsible AI: RIGHT extension of Galileo ── */
+.stack-layer-v2--responsible-ai {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  transform: translateX(100%) translateX(4px) scale(0.92);
+  width: 160px;
+  z-index: 1;
+}
+
+.stack-layer-v2--responsible-ai.visible {
+  opacity: 1;
+  transform: translateX(100%) translateX(4px) scale(1);
+}
+
+.stack-layer-v2--responsible-ai .stack-layer-v2__box {
+  width: 100%;
+}
+
+/* Crown layer glow */
+.stack-layer-v2--crown.visible {
+  animation: crown-pulse 3s ease-in-out infinite;
+}
+
+@keyframes crown-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 12px rgba(255, 61, 142, 0.2)); }
+}
+
+/* ── Narrative column (stacked overlapping steps) ── */
+.stack-narrative {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+}
+
+.stack-step {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-xl);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stack-step.active {
+  pointer-events: auto;
+}
+
+.stack-step h3 {
+  font-size: var(--fs-subtitle);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-md);
+}
+
+.stack-step p {
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 48ch;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .scrollytelling-wrap {
+    grid-template-columns: 1fr;
+  }
+  .stack-layers-container {
+    padding: 0 10px 0 10px;
+  }
+  .stack-step {
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 640px) {
+  .stack-layer-v2__boxes {
+    flex-direction: column;
+  }
+  .stack-layers-container {
+    padding: 0 10px 0 10px;
+  }
+  .stack-layer-v2__boxes--fullwidth {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
